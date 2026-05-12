@@ -1,0 +1,13 @@
+Flask==3.0.3
+Flask-SQLAlchemy==3.1.1
+Flask-Migrate==4.0.7
+flask-cors==5.0.0
+python-dotenv==1.0.1
+SQLAlchemy==2.0.35
+marshmallow==3.22.0
+resend==2.4.0
+PyJWT==2.9.0
+
+# 部署 / Postgres
+psycopg2-binary==2.9.10
+gunicorn==23.0.0

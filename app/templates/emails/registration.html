@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>報名確認 — {{ event.title }}</title>
+</head>
+<body style="margin:0;padding:0;background-color:#F2EBE6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans TC',Helvetica,Arial,sans-serif;color:#1F2937;-webkit-font-smoothing:antialiased;">
+
+<!-- 隱藏 preheader,可在收件匣預覽 -->
+<div style="display:none;max-height:0;overflow:hidden;color:transparent;height:0;width:0;">
+  您的「{{ event.title }}」報名已成功,訂單編號 #{{ "%06d" | format(registration.id) }}
+</div>
+
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color:#F2EBE6;padding:32px 12px;">
+  <tr>
+    <td align="center">
+
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" style="max-width:600px;width:100%;background-color:#FFFFFF;border-radius:20px;overflow:hidden;box-shadow:0 4px 20px rgba(31,41,55,0.06);">
+
+        <!-- Header bar -->
+        <tr>
+          <td style="background-color:#1F2937;padding:20px 32px;">
+            <span style="color:#FFFFFF;font-size:22px;font-weight:700;letter-spacing:-0.5px;">
+              CC<span style="color:#FF4D2E;">.</span>
+            </span>
+          </td>
+        </tr>
+
+        <!-- Hero / 確認標題 -->
+        <tr>
+          <td style="padding:48px 32px 24px;text-align:center;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center">
+              <tr>
+                <td style="width:56px;height:56px;background-color:#F59E0B;border-radius:28px;text-align:center;vertical-align:middle;color:#FFFFFF;font-size:28px;font-weight:700;line-height:56px;">
+                  ✓
+                </td>
+              </tr>
+            </table>
+            <h1 style="margin:24px 0 8px;font-size:28px;font-weight:700;color:#1F2937;letter-spacing:-0.5px;">
+              報名成功
+            </h1>
+            <p style="margin:0;color:#4A5568;font-size:14px;line-height:1.6;">
+              親愛的 {{ registration.name }},您的報名已收到。<br>
+              請於下方說明完成付款,我們即會發送活動通知。
+            </p>
+          </td>
+        </tr>
+
+        <!-- 活動資訊卡 -->
+        <tr>
+          <td style="padding:0 32px 20px;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color:#F2EBE6;border-radius:16px;">
+              <tr>
+                <td style="padding:24px;">
+                  <p style="margin:0 0 4px;font-size:11px;color:#4A5568;text-transform:uppercase;letter-spacing:2px;font-weight:600;">
+                    活動資訊
+                  </p>
+                  <h2 style="margin:8px 0 18px;font-size:20px;color:#1F2937;font-weight:700;line-height:1.4;">
+                    {{ event.title }}
+                  </h2>
+
+                  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+                    <tr>
+                      <td width="90" style="font-size:13px;color:#9CA3AF;padding:6px 0;vertical-align:top;">日期</td>
+                      <td style="font-size:14px;color:#1F2937;padding:6px 0;font-weight:500;">{{ event.date }}</td>
+                    </tr>
+                    <tr>
+                      <td style="font-size:13px;color:#9CA3AF;padding:6px 0;vertical-align:top;">地點</td>
+                      <td style="font-size:14px;color:#1F2937;padding:6px 0;font-weight:500;">{{ event.location }}</td>
+                    </tr>
+                    <tr>
+                      <td style="font-size:13px;color:#9CA3AF;padding:6px 0;vertical-align:top;">金額</td>
+                      <td style="font-size:14px;color:#1F2937;padding:6px 0;font-weight:500;">
+                        {% if event.price and event.price > 0 %}
+                          NT$ {{ "{:,}".format(event.price) }}
+                        {% else %}
+                          <span style="color:#F59E0B;font-weight:700;">免費</span>
+                        {% endif %}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="font-size:13px;color:#9CA3AF;padding:6px 0;vertical-align:top;">訂單編號</td>
+                      <td style="font-size:14px;color:#1F2937;padding:6px 0;font-family:Menlo,Consolas,'Courier New',monospace;">
+                        #{{ "%06d" | format(registration.id) }}
+                      </td>
+                    </tr>
+                    {% if registration.invoice_type == 'company' and registration.company_tax_id %}
+                    <tr>
+                      <td style="font-size:13px;color:#9CA3AF;padding:6px 0;vertical-align:top;">統一編號</td>
+                      <td style="font-size:14px;color:#1F2937;padding:6px 0;font-family:Menlo,Consolas,monospace;">
+                        {{ registration.company_tax_id }}
+                      </td>
+                    </tr>
+                    {% endif %}
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        {% if event.price and event.price > 0 %}
+        <!-- 付款指示 -->
+        <tr>
+          <td style="padding:0 32px 24px;">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color:#FEF3D7;border-left:4px solid #F59E0B;border-radius:0 16px 16px 0;">
+              <tr>
+                <td style="padding:20px 24px;">
+                  <p style="margin:0 0 8px;font-size:11px;color:#92591D;text-transform:uppercase;letter-spacing:2px;font-weight:700;">
+                    付款方式
+                  </p>
+                  <p style="margin:0 0 14px;font-size:15px;color:#1F2937;font-weight:600;">
+                    請於 <span style="color:#FF4D2E;">3 日內</span> ATM 轉帳至:
+                  </p>
+                  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+                    <tr>
+                      <td width="60" style="font-size:13px;color:#4A5568;padding:3px 0;">銀行</td>
+                      <td style="font-size:14px;color:#1F2937;padding:3px 0;">玉山銀行(808)</td>
+                    </tr>
+                    <tr>
+                      <td style="font-size:13px;color:#4A5568;padding:3px 0;">帳號</td>
+                      <td style="font-size:14px;color:#1F2937;padding:3px 0;font-family:Menlo,Consolas,monospace;letter-spacing:0.5px;">XXX-XXX-XXXXXXX</td>
+                    </tr>
+                    <tr>
+                      <td style="font-size:13px;color:#4A5568;padding:3px 0;">戶名</td>
+                      <td style="font-size:14px;color:#1F2937;padding:3px 0;">CC 教育有限公司</td>
+                    </tr>
+                  </table>
+                  <p style="margin:14px 0 0;font-size:12px;color:#4A5568;line-height:1.6;">
+                    轉帳完成後請保留交易明細;系統會以您帳號後 5 碼自動對帳。<br>
+                    若超過 3 日未完成付款,名額將自動釋出。
+                  </p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        {% endif %}
+
+        <!-- CTA / 聯繫 -->
+        <tr>
+          <td style="padding:8px 32px 32px;text-align:center;">
+            <p style="margin:0 0 16px;font-size:14px;color:#4A5568;line-height:1.6;">
+              有任何問題?直接回信給我們即可,或寄信至 hello@example.com。
+            </p>
+            <a href="mailto:hello@example.com"
+               style="display:inline-block;background-color:#1F2937;color:#FFFFFF;text-decoration:none;padding:12px 32px;border-radius:9999px;font-size:14px;font-weight:500;">
+              聯絡客服
+            </a>
+          </td>
+        </tr>
+
+        <!-- Footer -->
+        <tr>
+          <td style="padding:24px 32px;background-color:#F2EBE6;text-align:center;font-size:12px;color:#9CA3AF;line-height:1.7;">
+            <p style="margin:0 0 4px;">© CC. All rights reserved.</p>
+            <p style="margin:0;">這是系統發出的通知信件,請勿直接回覆。</p>
+          </td>
+        </tr>
+
+      </table>
+
+    </td>
+  </tr>
+</table>
+
+</body>
+</html>
